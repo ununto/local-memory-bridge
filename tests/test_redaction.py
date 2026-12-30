@@ -76,7 +76,6 @@ class RedactionTests(unittest.TestCase):
             sanitize(text)
             self.assertLess(time.perf_counter() - start, 2)
 
-
     def test_additional_key_formats(self):
         # Synthetic tokens built from pieces to avoid secret scanning
         slack = "xox" + "b-" + "A1b2" * 6
@@ -107,6 +106,7 @@ class RedactionTests(unittest.TestCase):
         ):
             with self.subTest(text=text):
                 self.assertEqual(sanitize(text), (text, False))
+
 
 if __name__ == "__main__":
     unittest.main()
